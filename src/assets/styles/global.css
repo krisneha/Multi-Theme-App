@@ -1,0 +1,127 @@
+/* Global styles that apply to all themes */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.header-global {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.theme-switcher {
+  padding: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Theme-specific variables will be applied to the root element */
+[data-theme="theme1"] {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --primary-color: #4a6fa5;
+  --secondary-color: #f8f9fa;
+  --font-family: 'Arial', sans-serif;
+  --header-bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --card-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+[data-theme="theme2"] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --primary-color: #bb86fc;
+  --secondary-color: #1e1e1e;
+  --font-family: 'Georgia', serif;
+  --header-bg: #1e1e1e;
+  --card-bg: #1e1e1e;
+  --card-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+[data-theme="theme3"] {
+  --bg-color: #f0f8ff;
+  --text-color: #333;
+  --primary-color: #ff6b6b;
+  --secondary-color: #ffe66d;
+  --font-family: 'Pacifico', cursive;
+  --header-bg: #4ecdc4;
+  --card-bg: #ffffff;
+  --card-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Apply theme variables to elements */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+}
+
+.header-global {
+  background-color: var(--header-bg);
+}
+
+.card {
+  background-color: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .header-global {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .theme-switcher {
+    margin-top: 1rem;
+  }
+}
+
+.header-global {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+@media (max-width: 768px) {
+  .header-global {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .nav {
+    margin: 1rem 0;
+  }
+  
+  .navList {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .theme-switcher {
+    margin-top: 1rem;
+  }
+}
